@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Кабинет клиента</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Личный кабинет</h1>
+
+        <div class="card">
+            <h2>
+                <%= user.name %>
+            </h2>
+            <p>Email: <%= user.email %>
+            </p>
+            <p>Абонемент: <%= user.membership %>
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>QR-пропуск</h2>
+            <img src="<%= qrImage %>" width="250">
+            <p>
+                <%= user.qrCode %>
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Калькулятор калорий</h2>
+
+            <form action="/client/<%= user.id %>/calories" method="POST">
+                <input name="weight" type="number" placeholder="Вес, кг" required>
+                <input name="height" type="number" placeholder="Рост, см" required>
+                <input name="age" type="number" placeholder="Возраст" required>
+
+                <select name="goal">
+                    <option value="normal">Поддержание формы</option>
+                    <option value="lose">Похудение</option>
+                    <option value="gain">Набор массы</option>
+                </select>
+
+                <button>Рассчитать</button>
+            </form>
+
+            <% if (calories) { %>
+                <h2>Ваша норма: <%= calories %> ккал в день</h2>
+                <% } %>
+        </div>
+
+        <div class="card">
+
+            <h2>Моя посещаемость</h2>
+
+            <% visits.forEach(visit=> { %>
+
+                <p>
+                    Посещение: <%= visit.date %>
+                </p>
+
+                <% }) %>
+
+        </div>
+
+        <br>
+        <a href="/">← Выйти</a>
+    </div>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

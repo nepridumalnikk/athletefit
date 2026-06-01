@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Вход администратора</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Вход администратора</h1>
+
+    <div class="card">
+      <form action="/admin/login" method="POST">
+        <input name="password" type="password" placeholder="Введите пароль администратора" required>
+        <button>Войти</button>
+      </form>
+
+      <% if (error) { %>
+        <p style="color:red;">
+          <%= error %>
+        </p>
+        <% } %>
+    </div>
+
+    <br>
+    <a href="/">← На главную</a>
+  </div>
+
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+  <script src="/script.js"></script>
+
+</body>
+
+</html>

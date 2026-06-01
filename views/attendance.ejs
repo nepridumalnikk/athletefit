@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Посещаемость</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Посещаемость</h1>
+
+    <% if (visits.length===0) { %>
+      <div class="card">
+        <p>Пока посещений нет</p>
+      </div>
+      <% } %>
+
+        <% visits.forEach(visit=> { %>
+          <div class="card">
+            <h2>
+              <%= visit.name %>
+            </h2>
+            <p>Email: <%= visit.email %>
+            </p>
+            <p>Дата посещения: <%= visit.date %>
+            </p>
+          </div>
+          <% }) %>
+
+            <br>
+            <a href="/admin">← Назад в админ-панель</a>
+  </div>
+
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+  <script src="/script.js"></script>
+
+</body>
+
+</html>

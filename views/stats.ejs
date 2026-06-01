@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>График посещений</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>График посещений</h1>
+
+        <div class="card">
+            <% rows.forEach(row=> { %>
+                <div class="bar-row">
+                    <span>
+                        <%= row.date %>
+                    </span>
+                    <div class="bar" style="--width:<%= row.count * 60 %>px">
+                        <%= row.count %>
+                    </div>
+                </div>
+                <% }) %>
+        </div>
+
+        <br>
+        <a href="/admin">← Назад</a>
+    </div>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

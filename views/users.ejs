@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Пользователи</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Пользователи</h1>
+
+    <div class="card">
+      <form action="/users/add" method="POST" onsubmit="showToast('Клиент успешно добавлен')">
+        <input name="name" type="text" placeholder="Имя клиента" required>
+        <input name="email" type="email" placeholder="Email клиента" required>
+
+        <select name="membership" required>
+          <option value="Месячный">Месячный абонемент</option>
+          <option value="Годовой">Годовой абонемент</option>
+          <option value="Студенческий">Студенческий абонемент</option>
+        </select>
+
+        <input name="expires" type="date" required>
+
+        <button>Добавить клиента</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <form action="/users" method="GET">
+        <input name="search" value="<%= search %>" placeholder="Поиск по имени или email">
+        <button>Найти</button>
+      </form>
+    </div>
+
+    <h2>Список клиентов</h2>
+
+    <% users.forEach(user=> { %>
+      <% const today=new Date(); const expires=user.expires ? new Date(user.expires) : null; const isActive=expires &&
+        expires>= today;
+        %>
+
+        <div class="card <%= isActive ? 'active-card' : 'expired-card' %>">
+          <h2>
+            <%= user.name %>
+          </h2>
+          <p>Email: <%= user.email %>
+          </p>
+          <p>Абонемент: <%= user.membership %>
+          </p>
+          <p>Окончание: <%= user.expires || "Не указано" %>
+          </p>
+          <p>Статус: <%= isActive ? "Активен" : "Просрочен" %>
+          </p>
+          <p>QR-код: <%= user.qrCode %>
+          </p>
+
+          <a href="/client/<%= user.id %>">Открыть кабинет</a>
+          <br>
+          <a href="/users/edit/<%= user.id %>">Редактировать</a>
+          <form action="/users/visit/<%= user.id %>" method="POST">
+            <button>Отметить посещение</button>
+          </form>
+
+          <form action="/users/delete/<%= user.id %>" method="POST" onsubmit="return confirm('Удалить клиента?')">
+            <button class="delete-btn">Удалить</button>
+          </form>
+        </div>
+        <% }) %>
+
+          <br>
+          <a href="/admin">← Назад в админ-панель</a>
+  </div>
+
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+  <script src="/script.js"></script>
+
+</body>
+
+</html>

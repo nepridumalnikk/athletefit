@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Подтверждение входа</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Подтверждение входа</h1>
+
+        <div class="card">
+            <p>
+                На вашу почту отправлен одноразовый код.
+                В демо-версии можно ввести любые цифры.
+            </p>
+
+            <form action="/client/code/<%= userId %>" method="POST">
+                <input name="code" type="text" placeholder="Введите код" required>
+                <button>Подтвердить</button>
+            </form>
+
+            <% if (error) { %>
+                <p style="color:red;">
+                    <%= error %>
+                </p>
+                <% } %>
+        </div>
+
+        <br>
+        <a href="/client/login">← Назад</a>
+    </div>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

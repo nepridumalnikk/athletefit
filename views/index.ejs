@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AthleteFit</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>AthleteFit</h1>
+
+        <div class="logo-box">
+            <img src="/logo-light.png" class="logo logo-light" alt="AthleteFit logo">
+            <img src="/logo-dark.png" class="logo logo-dark" alt="AthleteFit logo">
+        </div>
+        <p class="subtitle">
+            Система для фитнес-зала
+        </p>
+
+        <div class="cards">
+
+            <a class="card" href="/admin">
+                <h2>Админ-панель</h2>
+                <p>Пользователи, абонементы и посещаемость</p>
+            </a>
+
+            <a class="card" href="/about">
+                <h2>О приложении</h2>
+                <p>Описание проекта и использованные технологии</p>
+            </a>
+
+            <a class="card" href="/client/login">
+                <h2>Личный кабинет</h2>
+                <p>QR-пропуск, калории и мои посещения</p>
+            </a>
+
+        </div>
+    </div>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+    <script src="/script.js"></script>
+
+</body>
+
+<div id="loader">
+    <h1>AthleteFit</h1>
+    <p>Загрузка приложения...</p>
+</div>
+
+</html>

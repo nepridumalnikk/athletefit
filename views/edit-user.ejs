@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Редактирование клиента</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Редактирование клиента</h1>
+
+    <div class="card">
+      <form action="/users/edit/<%= user.id %>" method="POST">
+        <input name="name" value="<%= user.name %>" required>
+        <input name="email" type="email" value="<%= user.email %>" required>
+
+        <select name="membership">
+          <option value="Месячный" <%=user.membership==="Месячный" ? "selected" : "" %>>Месячный</option>
+          <option value="Годовой" <%=user.membership==="Годовой" ? "selected" : "" %>>Годовой</option>
+          <option value="Студенческий" <%=user.membership==="Студенческий" ? "selected" : "" %>>Студенческий</option>
+        </select>
+
+        <input name="expires" type="date" value="<%= user.expires %>">
+
+        <button>Сохранить</button>
+      </form>
+    </div>
+
+    <br>
+    <a href="/users">← Назад</a>
+  </div>
+
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+  <script src="/script.js"></script>
+
+</body>
+
+</html>
